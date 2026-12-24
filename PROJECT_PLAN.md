@@ -3,7 +3,7 @@
 ## Estado atual em 24/12/2026
 
 - Repositório: `MayckAguiar01/QuemPoupamais`
-- Branch de trabalho: `feat/phase-1-foundation`
+- Branch de trabalho: `feat/phase-2-database`
 - Branch padrão: `main`
 - Commit inicial: `2eda30e220f15c5d163dc6b1e495e829a3854d6e`
 - Árvore inicial: somente `README.md`, sem código, configuração, migrations ou testes.
@@ -44,12 +44,13 @@
 
 ## Fase 2 — Banco e autorização
 
-**Status: primeira versão do schema criada; execução no Postgres local/CI pendente.**
+**Status: schema inicial, políticas RLS e testes criados; execução do Postgres na CI em andamento.**
 
 - [x] Modelar entidades relacionais e FKs.
 - [x] Criar migration versionada para o schema inicial.
 - [x] Definir constraints, índices e tipos.
 - [x] Habilitar RLS e grants por operação/coluna.
+- [x] Não codificar teto ou fórmula numérica de penalidade ainda não aprovada.
 - [x] Criar testes pgTAP para schema e isolamento de usuários.
 - [x] Documentar matriz de acesso e limites em DATABASE.md.
 - [ ] Executar `supabase db reset` e `supabase test db` com Docker na CI.
