@@ -44,7 +44,12 @@
 
 ## Fase 2 — Banco e autorização
 
-**Status: schema inicial, políticas RLS e testes criados; execução do Postgres na CI em andamento.**
+**Status: schema e migration aplicados no PostgreSQL local da CI; testes RLS passaram; ajuste e nova execução do teste de integridade em andamento.**
+
+- A aplicação da migration `20261224220000_initial_schema.sql` foi concluída no stack Supabase local da CI.
+- Os 13 testes de autorização/isolamento passaram na primeira execução.
+- O teste de integridade foi ajustado: as duas verificações `has_column()` agora são asserções pgTAP independentes (19 verificações planejadas no total).
+- A CI também apontou uma chave de configuração de Auth obsoleta; atualizada para `auth.email.enabled`.
 
 - [x] Modelar entidades relacionais e FKs.
 - [x] Criar migration versionada para o schema inicial.
@@ -53,7 +58,9 @@
 - [x] Não codificar teto ou fórmula numérica de penalidade ainda não aprovada.
 - [x] Criar testes pgTAP para schema e isolamento de usuários.
 - [x] Documentar matriz de acesso e limites em DATABASE.md.
-- [ ] Executar `supabase db reset` e `supabase test db` com Docker na CI.
+- [x] Executar `supabase db reset`: migration aplicada com sucesso na CI.
+- [x] Executar os testes RLS: 13 verificações passaram na primeira execução.
+- [ ] Confirmar a nova execução completa do teste de integridade e da suíte pgTAP.
 - [ ] Corrigir eventuais erros de SQL/política identificados na execução.
 - [ ] Gerar e revisar tipos TypeScript a partir do schema validado.
 - [ ] Revisar e aprovar decisões de produto que continuam em OPEN_QUESTIONS.md.
