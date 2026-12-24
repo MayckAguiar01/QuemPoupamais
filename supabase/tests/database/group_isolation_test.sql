@@ -145,15 +145,16 @@ select is((with removed as (
 select is((with removed as (
   delete from public.reactions where id = '68000000-0000-4000-8000-000000000002' returning id
 ) select count(*) from removed)::bigint, 0::bigint, 'user cannot delete another group reaction');
-select throws_ok(
-  $$update public.groups set name = 'Invadido' where id = '62000000-0000-4000-8000-000000000002'$$,
-  '42501', null, 'user cannot modify an unrelated private group'
-);
-select throws_ok(
-  $$update public.user_privacy_settings set show_financial_values = true
-    where user_id = '61000000-0000-4000-8000-000000000003'$$,
-  '42501', null, 'user cannot change another user privacy consent'
-);
+select is((with changed as (
+  update public.groups set name = 'Invadido'
+  where id = '62000000-0000-4000-8000-000000000002' returning id
+) select count(*) from changed)::bigint, 0::bigint,
+  'user cannot modify an unrelated private group');
+select is((with changed as (
+  update public.user_privacy_settings set show_financial_values = true
+  where user_id = '61000000-0000-4000-8000-000000000003' returning user_id
+) select count(*) from changed)::bigint, 0::bigint,
+  'user cannot change another user privacy consent');
 select throws_ok(
   $$update public.challenge_scores set economy_points = 700
     where user_id = '61000000-0000-4000-8000-000000000003'$$,
