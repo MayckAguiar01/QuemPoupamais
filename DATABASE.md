@@ -78,7 +78,7 @@ O diagrama usa `AUTH_USERS` como entidade externa gerenciada pelo Supabase Auth.
 - Uma transação depende de uma linha correspondente em `challenge_members`.
 - `idempotency_key` é única em transações, eventos de score e eventos de XP.
 - `challenge_scores.final_points` é coluna gerada: `max(0, economia + consistência + conquistas - penalidades)`.
-- Pontos financeiros, consistência e conquistas têm limites de 700, 200 e 100; penalidade projetada limitada a 20.
+- Pontos de economia, consistência e conquistas têm limites de 700, 200 e 100. A penalidade é armazenada como inteiro não negativo, sem teto codificado: a V1.2 aprova intensidade leve, mas não fixa fórmula numérica nem limite máximo.
 - A tabela de transações não recebe escrita direta do cliente.
 - As tabelas de eventos não têm permissões de escrita para usuários autenticados.
 - Exclusões em cadeia não removem histórico financeiro, score, XP ou conquistas.
