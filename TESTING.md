@@ -21,7 +21,7 @@ npm run db:reset
 npm run db:test
 ```
 
-Os testes pgTAP ficam em `supabase/tests/database`. Eles verificam as entidades, RLS nas tabelas públicas, isolamento de grupos privados, leitura privada do ledger e bloqueio de escrita direta em tabelas financeiras e de XP.
+Os testes pgTAP ficam em `supabase/tests/database`. Além da integridade do schema e das políticas existentes, `group_isolation_test.sql` exercita dois grupos sem relação entre si e três identidades: enumeração de grupos, membros, desafios e participantes; isolamento de transações, pontuação, eventos, XP e preferências; feed, comentários e reações; tentativas de escrita cruzada; proteção contra autoatribuição de papéis; e negação de acesso anônimo. O arquivo adiciona 33 assertions de isolamento. A suíte completa deve ser executada com `npm run db:test` e o resultado confirmado no workflow, não presumido.
 
 O workflow `.github/workflows/database-tests.yml` inicia o Supabase local no runner e executa pgTAP. Não conecta a nenhum projeto remoto.
 
