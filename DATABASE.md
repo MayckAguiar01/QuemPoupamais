@@ -24,6 +24,33 @@ Esta é a primeira versão do schema relacional da V1. O objetivo é preparar en
 
 Todos os identificadores do domínio são UUID. Valores financeiros são armazenados em centavos inteiros (`BIGINT`). Datas operacionais usam `TIMESTAMPTZ`.
 
+## 2.1 Diagrama entidade-relacionamento
+
+```mermaid
+erDiagram
+  AUTH_USERS ||--|| PROFILES : "has"
+  AUTH_USERS ||--|| USER_PRIVACY_SETTINGS : "has"
+  PROFILES ||--o{ GROUPS : creates
+  GROUPS ||--o{ GROUP_MEMBERS : contains
+  PROFILES ||--o{ GROUP_MEMBERS : joins
+  GROUPS ||--o{ CHALLENGES : organizes
+  CHALLENGES ||--|| CHALLENGE_RULES : configures
+  CHALLENGES ||--o{ CHALLENGE_MEMBERS : includes
+  PROFILES ||--o{ CHALLENGE_MEMBERS : participates
+  CHALLENGE_MEMBERS ||--o{ TRANSACTIONS : records
+  CHALLENGE_MEMBERS ||--o| CHALLENGE_SCORES : aggregates
+  CHALLENGE_MEMBERS ||--o{ SCORE_EVENTS : generates
+  ACHIEVEMENTS ||--o{ USER_ACHIEVEMENTS : unlocks
+  CHALLENGE_MEMBERS ||--o{ USER_ACHIEVEMENTS : earns
+  PROFILES ||--o{ XP_EVENTS : accumulates
+  GROUPS ||--o{ FEED_POSTS : has
+  CHALLENGES o|--o{ FEED_POSTS : references
+  FEED_POSTS ||--o{ COMMENTS : receives
+  FEED_POSTS ||--o{ REACTIONS : receives
+```
+
+O diagrama usa `AUTH_USERS` como entidade externa gerenciada pelo Supabase Auth. As demais entidades pertencem ao schema `public`.
+
 ## 3. Tabelas
 
 | Tabela | Responsabilidade |
