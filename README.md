@@ -33,6 +33,10 @@ Para Android: `npm run android`. Para iOS: `npm run ios`. Para web: `npm run web
 
 Copie `.env.example` para `.env.local` quando um projeto Supabase for criado e preencha somente URL e publishable key. Nunca coloque a secret key ou senha do banco no aplicativo. RLS deve proteger todas as tabelas acessadas pelo cliente.
 
+## Banco de dados
+
+Consulte [DATABASE.md](DATABASE.md). O schema usa migrations versionadas e RLS; os testes SQL são executados com Supabase CLI e pgTAP.
+
 ## Documentação do projeto
 
 - [Instruções permanentes para agentes](Agente.md)

@@ -12,3 +12,15 @@ Todas as mudanças relevantes do projeto serão registradas aqui.
 - Corrigida configuração TypeScript 6 após falha TS5101 identificada pela CI.
 - Verificação Expo SDK 58, typecheck e ESLint passaram na execução inicial da CI.
 - CI apontou dois arquivos fora do padrão Prettier; correção e nova execução registradas nesta branch.
+
+
+## Fase 2 — 2026-12-24
+
+- Criada migration inicial com 16 tabelas do domínio.
+- Implementadas chaves, constraints, índices, tipos e triggers de perfil/consentimento/grupo.
+- Ativada RLS em todas as tabelas públicas, com políticas e privilégios mínimos.
+- Adicionados testes pgTAP de integridade do schema e isolamento de usuários.
+- Adicionado ambiente local Supabase e workflow de teste do banco.
+- Primeira execução local confirmou aplicação da migration e aprovação dos 13 testes RLS; corrigido o teste de existência de colunas após verificar o retorno textual do pgTAP.
+
+- Removido teto de 20 pontos para penalidades, pois a V1.2 aprova intensidade leve, mas não define fórmula nem limite numérico.

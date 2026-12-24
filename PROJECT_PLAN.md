@@ -3,7 +3,7 @@
 ## Estado atual em 24/12/2026
 
 - Repositório: `MayckAguiar01/QuemPoupamais`
-- Branch de trabalho: `feat/phase-1-foundation`
+- Branch de trabalho: `feat/phase-2-database`
 - Branch padrão: `main`
 - Commit inicial: `2eda30e220f15c5d163dc6b1e495e829a3854d6e`
 - Árvore inicial: somente `README.md`, sem código, configuração, migrations ou testes.
@@ -44,10 +44,26 @@
 
 ## Fase 2 — Banco e autorização
 
-- Modelar ERD e schema PostgreSQL.
-- Criar migrations versionadas.
-- Implementar constraints, índices e RLS.
-- Testar isolamento entre usuários e grupos.
+**Status: schema e migration aplicados no PostgreSQL local da CI; testes RLS passaram; ajuste e nova execução do teste de integridade em andamento.**
+
+- A aplicação da migration `20261224220000_initial_schema.sql` foi concluída no stack Supabase local da CI.
+- Os 13 testes de autorização/isolamento passaram na primeira execução.
+- O teste de integridade foi ajustado: as duas verificações `has_column()` agora são asserções pgTAP independentes (19 verificações planejadas no total).
+- A CI também apontou uma chave de configuração de Auth obsoleta; atualizada para `auth.email.enabled`.
+
+- [x] Modelar entidades relacionais e FKs.
+- [x] Criar migration versionada para o schema inicial.
+- [x] Definir constraints, índices e tipos.
+- [x] Habilitar RLS e grants por operação/coluna.
+- [x] Não codificar teto ou fórmula numérica de penalidade ainda não aprovada.
+- [x] Criar testes pgTAP para schema e isolamento de usuários.
+- [x] Documentar matriz de acesso e limites em DATABASE.md.
+- [x] Executar `supabase db reset`: migration aplicada com sucesso na CI.
+- [x] Executar os testes RLS: 13 verificações passaram na primeira execução.
+- [ ] Confirmar a nova execução completa do teste de integridade e da suíte pgTAP.
+- [ ] Corrigir eventuais erros de SQL/política identificados na execução.
+- [ ] Gerar e revisar tipos TypeScript a partir do schema validado.
+- [ ] Revisar e aprovar decisões de produto que continuam em OPEN_QUESTIONS.md.
 
 ## Fase 3 — Identidade e grupos
 

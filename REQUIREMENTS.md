@@ -31,7 +31,7 @@ Este documento consolida os requisitos do MASTER DEVELOPMENT PROMPT v1.0 recebid
 - Economia: dez marcos de 70 pontos, progresso limitado a 100%.
 - Consistência: quatro etapas de 50 pontos, com depósitos em pelo menos dois dias civis e intervalo mínimo de 48 horas.
 - Conquistas: 50% e 100% da meta, 50 pontos cada; históricas.
-- Penalidade inicial descrita: base 2, proporcional 1 ponto por cada 5% da meta retirada, recorrência 1 ponto por retirada anterior, teto 20 por desafio. Arredondamento proporcional para cima; aplicação uma vez por retirada.
+- Penalidade V1.2: intensidade leve, com perda adicional pequena, proporcional ao valor retirado e crescente conforme recorrência. Fórmula numérica, arredondamento e eventual teto ainda não estão definidos; não codificar valores presumidos.
 - Pontuação final = máximo entre zero e pontuação bruta menos penalidades.
 - XP permanente não participa do ranking.
 - Ranking: pontos totais, consistência, economia líquida e número de conquistas.
