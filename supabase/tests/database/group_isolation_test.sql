@@ -1,5 +1,5 @@
 begin;
-select plan(30);
+select plan(33);
 
 -- Three users, two unrelated private groups and one challenge per group.
 insert into auth.users (id, email) values
@@ -170,6 +170,20 @@ select throws_ok(
   '42501', null, 'ordinary member cannot create a challenge in another private group'
 );
 
+reset role;
+set local role anon;
+select throws_ok(
+  $select * from public.groups$,
+  '42501', null, 'anonymous role cannot read private groups'
+);
+select throws_ok(
+  $select * from public.transactions$,
+  '42501', null, 'anonymous role cannot read financial ledger'
+);
+select throws_ok(
+  $select * from public.feed_posts$,
+  '42501', null, 'anonymous role cannot read private group feed'
+);
 reset role;
 select * from finish();
 rollback;
