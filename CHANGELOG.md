@@ -21,3 +21,4 @@ Todas as mudanças relevantes do projeto serão registradas aqui.
 - Ativada RLS em todas as tabelas públicas, com políticas e privilégios mínimos.
 - Adicionados testes pgTAP de integridade do schema e isolamento de usuários.
 - Adicionado ambiente local Supabase e workflow de teste do banco.
+- Primeira execução local confirmou aplicação da migration e aprovação dos 13 testes RLS; corrigido o teste de existência de colunas após verificar o retorno textual do pgTAP.
