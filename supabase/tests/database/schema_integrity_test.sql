@@ -1,5 +1,5 @@
 begin;
-select plan(18);
+select plan(19);
 
 select has_table('public', 'profiles', 'profiles table exists');
 select has_table('public', 'groups', 'groups table exists');
@@ -27,10 +27,13 @@ select ok(
   'row level security is enabled on every public application table'
 );
 
-select ok(
-  has_column('public', 'transactions', 'amount_cents')
-  and has_column('public', 'transactions', 'idempotency_key'),
-  'financial ledger stores integer cents and an idempotency key'
+select has_column(
+  'public', 'transactions', 'amount_cents',
+  'financial ledger stores the amount in cents'
+);
+select has_column(
+  'public', 'transactions', 'idempotency_key',
+  'financial ledger stores an idempotency key'
 );
 
 select * from finish();
