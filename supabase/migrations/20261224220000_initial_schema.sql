@@ -105,7 +105,7 @@ create table public.challenge_scores (
   economy_points smallint not null default 0 check (economy_points between 0 and 700),
   consistency_points smallint not null default 0 check (consistency_points between 0 and 200),
   achievement_points smallint not null default 0 check (achievement_points between 0 and 100),
-  penalty_points smallint not null default 0 check (penalty_points between 0 and 20),
+  penalty_points integer not null default 0 check (penalty_points >= 0),
   final_points smallint generated always as (
     greatest(0, economy_points::integer + consistency_points::integer
       + achievement_points::integer - penalty_points::integer)::smallint
