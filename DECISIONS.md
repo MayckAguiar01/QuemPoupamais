@@ -49,3 +49,19 @@ Registros manuais apenas.
 **Status:** obrigatório.
 
 Questões de produto em aberto permanecem documentadas. Configuração provisória só quando não alterar resultado de negócio e estiver segura.
+
+
+## D-011 — RLS por recurso e privilégio mínimo
+**Status:** adotado na migration inicial.
+
+Todas as tabelas do schema público têm RLS. Grants são concedidos por operação e, quando necessário, por coluna. Operações críticas do ledger financeiro, score e XP não são graváveis diretamente pelo cliente autenticado.
+
+## D-012 — Projeções de ranking e consentimento
+**Status:** adotado na primeira versão do banco.
+
+Transações e pontuações detalhadas ficam visíveis apenas ao próprio usuário. O ranking público deverá usar um endpoint/projeção que respeite privacidade individual; não será liberada leitura direta das colunas financeiras. Consentimento é inicialmente falso e tem timestamps auditados por trigger. Até existir uma projeção segura, ativar a preferência não libera os valores por leitura direta.
+
+## D-013 — Fuso civil do desafio
+**Status:** pendente.
+
+O campo `challenges.timezone_name` fica nullable até que o responsável defina a origem do fuso horário e a regra para consistência por dia civil.

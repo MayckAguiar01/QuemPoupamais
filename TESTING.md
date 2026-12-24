@@ -1,6 +1,6 @@
 # Estratégia de testes
 
-## Comandos
+## Aplicativo
 
 - `npm test`: executa a suíte Jest.
 - `npm run test:watch`: modo interativo.
@@ -10,6 +10,20 @@
 - `npm run format:check`: verifica formatação.
 - `npm run check:expo`: confere compatibilidade de pacotes Expo.
 - `npm run check`: typecheck, lint, formatação e testes.
+
+## Banco de dados
+
+Requer Docker e Supabase CLI:
+
+```bash
+npm run db:start
+npm run db:reset
+npm run db:test
+```
+
+Os testes pgTAP ficam em `supabase/tests/database`. Eles verificam as entidades, RLS nas tabelas públicas, isolamento de grupos privados, leitura privada do ledger e bloqueio de escrita direta em tabelas financeiras e de XP.
+
+O workflow `.github/workflows/database-tests.yml` inicia o Supabase local no runner e executa pgTAP. Não conecta a nenhum projeto remoto.
 
 ## Camadas
 
@@ -30,4 +44,4 @@ Fluxos críticos em dispositivo/emulador com dados descartáveis e ambiente isol
 - Toda correção deve incluir teste de regressão.
 - Testes financeiros devem cobrir limites, valores inválidos, repetição e concorrência.
 - Nunca usar dados financeiros reais.
-- Nunca declarar teste executado sem ter executado.
+- Nunca declarar teste aprovado sem execução real.

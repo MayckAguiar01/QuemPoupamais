@@ -118,3 +118,8 @@ Todos os IDs de domínio serão UUID; timestamps com fuso horário; FKs, constra
 ## 8. Decisões a detalhar antes da implementação
 
 Consulte `DECISIONS.md` e `OPEN_QUESTIONS.md`. Em particular: limites das etapas de consistência, divisão do calendário, política para retirada após conquista, consentimento retroativo e XP definitivo.
+
+
+## Banco de dados — primeira versão
+
+O modelo relacional e os limites iniciais de autorização estão descritos em `DATABASE.md`. A migration inicial fica em `supabase/migrations`; RLS está habilitado em todas as tabelas públicas e privilégios são concedidos por operação/coluna. Dados financeiros, score e XP não são graváveis diretamente pelo cliente. Veja também os testes pgTAP em `supabase/tests/database`.

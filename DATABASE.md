@@ -1,0 +1,116 @@
+# DATABASE.md — Modelo de Dados do QuemPoupaMais
+
+## 1. Escopo
+
+Esta é a primeira versão do schema relacional da V1. O objetivo é preparar entidades, integridade referencial, índices e isolamento de dados. A migration inicial não implementa ainda fluxos financeiros de escrita nem algoritmos de pontuação: esses fluxos serão expostos por operações transacionais do servidor em fases posteriores.
+
+**Fonte da regra de negócio:** MASTER DEVELOPMENT PROMPT v1.0 recebido. A especificação funcional V1.2 integral e independente ainda precisa ser conferida antes de codificar regras de pontuação e consistência.
+
+## 2. Entidades e relacionamentos
+
+- `auth.users` 1:1 `profiles`: identidade de autenticação e projeção pública segura do perfil.
+- `auth.users` 1:1 `user_privacy_settings`: preferências de exposição financeira.
+- `profiles` 1:N `groups`: criador do grupo.
+- `groups` N:N `profiles` por `group_members`: membros com papéis `owner`, `admin` e `member`.
+- `groups` 1:N `challenges`.
+- `challenges` 1:1 `challenge_rules`: snapshot versionado das regras aplicadas.
+- `challenges` N:N `profiles` por `challenge_members`.
+- `challenge_members` 1:N `transactions`: impede lançamento para usuário que não participa daquele desafio.
+- `challenge_members` 1:1 `challenge_scores`: projeção recalculável.
+- `challenge_members` 1:N `score_events`: histórico imutável de eventos competitivos.
+- `achievements` 1:N `user_achievements`: catálogo e desbloqueios históricos.
+- `profiles` 1:N `xp_events`: ledger de XP permanente.
+- `groups` 1:N `feed_posts`; posts 1:N `comments` e `reactions`.
+
+Todos os identificadores do domínio são UUID. Valores financeiros são armazenados em centavos inteiros (`BIGINT`). Datas operacionais usam `TIMESTAMPTZ`.
+
+## 3. Tabelas
+
+| Tabela | Responsabilidade |
+|---|---|
+| `profiles` | Nome público, avatar, XP total e nível projetados. Não armazena e-mail. |
+| `groups` | Grupos privados e seu criador. |
+| `group_members` | Participação, papel e saída do grupo. |
+| `challenges` | Meta, intervalo, estado e grupo associado. |
+| `challenge_rules` | Snapshot JSON versionado da configuração do desafio. |
+| `challenge_members` | Participantes explícitos de cada desafio. |
+| `transactions` | Ledger financeiro manual, append-oriented, com idempotência e metadados de estorno. |
+| `challenge_scores` | Projeção recalculável de pontos e economia líquida. |
+| `score_events` | Eventos auditáveis de ganho e penalidade. |
+| `achievements` | Catálogo de conquistas metafóricas. |
+| `user_achievements` | Conquistas históricas por usuário e desafio. |
+| `xp_events` | Ledger de concessões de XP com idempotência. |
+| `user_privacy_settings` | Consentimento individual para exposição financeira. |
+| `feed_posts` | Publicações associadas a um grupo e, opcionalmente, a um desafio. |
+| `comments` | Comentários em publicações. |
+| `reactions` | Reações de usuários a publicações. |
+
+### Regras de integridade relevantes
+
+- Montantes financeiros devem ser estritamente positivos e representados em centavos.
+- Uma transação depende de uma linha correspondente em `challenge_members`.
+- `idempotency_key` é única em transações, eventos de score e eventos de XP.
+- `challenge_scores.final_points` é coluna gerada: `max(0, economia + consistência + conquistas - penalidades)`.
+- Pontos financeiros, consistência e conquistas têm limites de 700, 200 e 100; penalidade projetada limitada a 20.
+- A tabela de transações não recebe escrita direta do cliente.
+- As tabelas de eventos não têm permissões de escrita para usuários autenticados.
+- Exclusões em cadeia não removem histórico financeiro, score, XP ou conquistas.
+- A configuração de regras fica em JSON versionado e é escrita apenas por backend confiável.
+
+## 4. Política de acesso (RLS)
+
+RLS fica habilitado em todas as tabelas públicas. Além de políticas por operação, privilégios SQL são concedidos por tabela e, em algumas tabelas, por coluna.
+
+| Entidade | Leitura autenticada | Escrita autenticada |
+|---|---|---|
+| profiles | Projeção pública segura | Próprio nome/avatar |
+| groups | Apenas membros ativos | Criar grupo próprio; administradores editam nome/descrição |
+| group_members | Membros ativos do mesmo grupo | Sem DML direto; futura operação backend |
+| challenges | Membros do grupo | Gerentes criam; podem editar nome/descrição |
+| challenge_rules | Membros do grupo do desafio | Sem DML direto; backend |
+| challenge_members | Membros do grupo | Usuário pode aderir a si mesmo enquanto desafio não foi concluído |
+| transactions | Apenas o próprio usuário | Sem DML direto; função transacional futura |
+| challenge_scores | Apenas o próprio usuário | Sem DML direto; projeção do backend |
+| score_events | Apenas o próprio usuário | Sem DML direto; backend |
+| achievements | Todos os autenticados | Sem DML de cliente |
+| user_achievements | Membros do grupo do desafio | Sem DML de cliente |
+| xp_events | Apenas o próprio usuário | Sem DML direto; backend |
+| user_privacy_settings | Apenas o próprio usuário | Somente o booleano de consentimento próprio |
+| feed_posts | Membros ativos do grupo | Criar/editar/excluir publicação própria no grupo |
+| comments | Membros do grupo da publicação | Criar/editar/excluir comentário próprio |
+| reactions | Membros do grupo da publicação | Criar/excluir reação própria |
+
+As funções auxiliares em schema `private` usam `SECURITY DEFINER`, `search_path = ''` e nomes qualificados para evitar recursão de políticas ao consultar relacionamentos. O schema `private` não é exposto pela API.
+
+## 5. Privacidade financeira
+
+- `transactions` e `challenge_scores` não revelam valores brutos a outros membros.
+- A configuração começa em `show_financial_values = false`.
+- A tabela de settings é própria de cada usuário. O trigger registra horário de consentimento e revogação.
+- **Ainda não existe endpoint ou view de compartilhamento financeiro com consentimento.** Até a implementação de um mecanismo de projeção seguro, os valores permanecem privados mesmo quando o usuário muda a preferência. Isso evita uma exposição acidental.
+- Publicações antigas após revogação ainda dependem de decisão de produto em `OPEN_QUESTIONS.md`.
+
+## 6. Limites deliberados desta migration
+
+- Não há tabela de convites: expiração, uso único e revogação ainda aguardam decisão.
+- Não há regras para desistência/remoção de membros no desafio.
+- `challenges.timezone_name` é nullable; a regra que escolhe o fuso civil do desafio está pendente.
+- Não há RPC para depósito/retirada, cálculo de pontuação, XP ou ranking.
+- Não há view pública de ranking; valores de score e transações continuam privados por padrão.
+- Catálogo de conquistas existe, mas critérios e atribuição automática serão definidos na feature de gamificação.
+
+## 7. Desenvolvimento e testes locais
+
+Requisitos: Docker compatível com a API Docker, Supabase CLI e Node.js.
+
+```bash
+npm run db:start
+npm run db:reset
+npm run db:test
+```
+
+O comando `db reset` recria o banco local e aplica todas as migrations. Não use `db reset --linked` em produção. O workflow GitHub de testes de banco inicia o stack local e executa pgTAP sem usar credenciais remotas.
+
+## 8. Deploy
+
+Quando um projeto Supabase de desenvolvimento for criado e revisado, vincule o projeto explicitamente pelo seu project ref. Não há project ref nem senha configurados nesta fase. Nunca executar `supabase db push` remoto sem revisão da migration, backup e aprovação expressa.

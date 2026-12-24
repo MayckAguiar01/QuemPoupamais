@@ -44,10 +44,18 @@
 
 ## Fase 2 — Banco e autorização
 
-- Modelar ERD e schema PostgreSQL.
-- Criar migrations versionadas.
-- Implementar constraints, índices e RLS.
-- Testar isolamento entre usuários e grupos.
+**Status: primeira versão do schema criada; execução no Postgres local/CI pendente.**
+
+- [x] Modelar entidades relacionais e FKs.
+- [x] Criar migration versionada para o schema inicial.
+- [x] Definir constraints, índices e tipos.
+- [x] Habilitar RLS e grants por operação/coluna.
+- [x] Criar testes pgTAP para schema e isolamento de usuários.
+- [x] Documentar matriz de acesso e limites em DATABASE.md.
+- [ ] Executar `supabase db reset` e `supabase test db` com Docker na CI.
+- [ ] Corrigir eventuais erros de SQL/política identificados na execução.
+- [ ] Gerar e revisar tipos TypeScript a partir do schema validado.
+- [ ] Revisar e aprovar decisões de produto que continuam em OPEN_QUESTIONS.md.
 
 ## Fase 3 — Identidade e grupos
 
