@@ -37,6 +37,8 @@
 - [ ] Executar typecheck, lint, formatação e testes novamente após correção TypeScript.
 - [x] Corrigir TS5101 removendo a opção baseUrl obsoleta no TypeScript 6.
 - [x] Verificação Expo: dependências reconhecidas como compatíveis pelo Expo SDK 58.
+- [x] TypeScript strict e ESLint passaram na primeira execução da CI após ajuste do TS5101.
+- [ ] Corrigir formatação detectada pelo Prettier em jest.config.js e tsconfig.json e repetir a suíte completa.
 - [ ] Confirmar execução no Android e/ou dispositivo com Expo Go.
 - [ ] Ajustar divergências encontradas pela validação real.
 
