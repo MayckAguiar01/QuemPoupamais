@@ -6,7 +6,7 @@ Estas questões precisam de decisão do responsável pelo produto antes da imple
 2. **Desistência:** quais estados, efeitos no ranking, saldo, histórico, XP e conquistas?
 3. **Privacidade retroativa:** quando o consentimento de exposição é revogado, publicações antigas são editadas, removidas ou mantidas sem valores? Qual o comportamento de caches e notificações já entregues?
 4. **XP definitivo:** tabela de concessão, progressão de nível, limites, eventos elegíveis e política contra farming.
-5. **Arredondamento da penalidade:** confirmar arredondamento para cima da parte proporcional e sua ordem de aplicação em cada retirada.
+5. **Fórmula da penalidade leve:** a V1.2 define intensidade leve, proporcional ao valor retirado e crescente conforme recorrência, mas não fixa fórmula numérica, arredondamento nem teto. Aprovar esses parâmetros antes da implementação do cálculo.
 6. **Etapas de consistência:** regra exata para dividir desafio em quatro etapas quando duração não é divisível por quatro; limites inclusivos/exclusivos, fuso horário e depósitos nos limites.
 7. **Conquistas e retiradas posteriores:** conquista histórica não é removida; confirmar se os 50 pontos competitivos permanecem mesmo se o progresso cair.
 8. **Parâmetros do desafio:** quais parâmetros são congelados ao início e quais podem mudar?
