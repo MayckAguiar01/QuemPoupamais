@@ -179,15 +179,15 @@ select throws_ok(
 reset role;
 set local role anon;
 select throws_ok(
-  $select * from public.groups$,
+  $query * from public.groups$,
   '42501', null, 'anonymous role cannot read private groups'
 );
 select throws_ok(
-  $select * from public.transactions$,
+  $query * from public.transactions$,
   '42501', null, 'anonymous role cannot read financial ledger'
 );
 select throws_ok(
-  $select * from public.feed_posts$,
+  $query * from public.feed_posts$,
   '42501', null, 'anonymous role cannot read private group feed'
 );
 reset role;
