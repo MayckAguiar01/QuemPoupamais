@@ -8,7 +8,7 @@ describe('formatBRLFromCents', () => {
   });
 
   it('supports negative net values', () => {
-    expect(formatBRLFromCents(-250)).toContain('-2,50');
+    expect(formatBRLFromCents(-250).replace(/\u00a0/g, ' ')).toContain('-R$ 2,50');
   });
 
   it('rejects non-integer or unsafe monetary values', () => {

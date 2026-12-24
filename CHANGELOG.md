@@ -10,4 +10,5 @@ Todas as mudanças relevantes do projeto serão registradas aqui.
 - Configurados ESLint, Prettier, Jest e testes iniciais.
 - Adicionadas instruções permanentes de agente e fluxo de contribuição.
 - Corrigida configuração TypeScript 6 após falha TS5101 identificada pela CI.
-- Verificação Expo SDK 58 passou na execução inicial da CI.
+- Verificação Expo SDK 58, typecheck e ESLint passaram na execução inicial da CI.
+- CI apontou dois arquivos fora do padrão Prettier; correção e nova execução registradas nesta branch.
