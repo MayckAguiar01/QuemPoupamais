@@ -65,3 +65,9 @@ Transações e pontuações detalhadas ficam visíveis apenas ao próprio usuár
 **Status:** pendente.
 
 O campo `challenges.timezone_name` fica nullable até que o responsável defina a origem do fuso horário e a regra para consistência por dia civil.
+
+
+## D-014 — Penalidade V1.2 sem fórmula numérica presumida
+**Status:** regra qualitativa aprovada; parâmetros numéricos pendentes.
+
+A penalidade deve ter intensidade leve, ser proporcional ao valor retirado e aumentar conforme a recorrência. A fórmula, o arredondamento e eventual teto não foram definidos numericamente na V1.2 disponível. O banco não deve impor um teto arbitrário; o campo de projeção aceita inteiro não negativo até aprovação da regra.
