@@ -9,5 +9,6 @@ describe('HomeScreen', () => {
 
     expect(getByText('QuemPoupaMais')).toBeTruthy();
     expect(getByText('Fundação em andamento')).toBeTruthy();
+    expect(getByText(/Esta tela é temporária/)).toBeTruthy();
   });
 });
