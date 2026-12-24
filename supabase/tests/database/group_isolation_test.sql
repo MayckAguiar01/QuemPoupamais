@@ -160,6 +160,16 @@ select throws_ok(
   '42501', null, 'client cannot modify another users score projection'
 );
 
+select throws_ok(
+  $sql$insert into public.challenges (
+         group_id, created_by, name, goal_amount_cents, starts_at, ends_at
+       ) values (
+         '62000000-0000-4000-8000-000000000002', auth.uid(), 'Desafio invasor',
+         5000, now(), now() + interval '1 day'
+       )$sql$,
+  '42501', null, 'ordinary member cannot create a challenge in another private group'
+);
+
 reset role;
 select * from finish();
 rollback;
