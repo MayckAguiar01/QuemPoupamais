@@ -1,5 +1,5 @@
 begin;
-select plan(33);
+select plan(32);
 
 -- Three users, two unrelated private groups and one challenge per group.
 insert into auth.users (id, email) values
@@ -136,24 +136,29 @@ select throws_ok(
   '42501', null, 'client cannot self-assign group membership or role'
 );
 
-select is((with changed as (
+with changed as (
   update public.feed_posts set body = 'alterado' where id = '66000000-0000-4000-8000-000000000002' returning id
-) select count(*) from changed)::bigint, 0::bigint, 'user cannot edit another group post');
-select is((with removed as (
+)
+select is((select count(*) from changed)::bigint, 0::bigint, 'user cannot edit another group post');
+with removed as (
   delete from public.comments where id = '67000000-0000-4000-8000-000000000002' returning id
-) select count(*) from removed)::bigint, 0::bigint, 'user cannot delete another group comment');
-select is((with removed as (
+)
+select is((select count(*) from removed)::bigint, 0::bigint, 'user cannot delete another group comment');
+with removed as (
   delete from public.reactions where id = '68000000-0000-4000-8000-000000000002' returning id
-) select count(*) from removed)::bigint, 0::bigint, 'user cannot delete another group reaction');
-select is((with changed as (
+)
+select is((select count(*) from removed)::bigint, 0::bigint, 'user cannot delete another group reaction');
+with changed as (
   update public.groups set name = 'Invadido'
   where id = '62000000-0000-4000-8000-000000000002' returning id
-) select count(*) from changed)::bigint, 0::bigint,
+)
+select is((select count(*) from changed)::bigint, 0::bigint,
   'user cannot modify an unrelated private group');
-select is((with changed as (
+with changed as (
   update public.user_privacy_settings set show_financial_values = true
   where user_id = '61000000-0000-4000-8000-000000000003' returning user_id
-) select count(*) from changed)::bigint, 0::bigint,
+)
+select is((select count(*) from changed)::bigint, 0::bigint,
   'user cannot change another user privacy consent');
 select throws_ok(
   $$update public.challenge_scores set economy_points = 700
