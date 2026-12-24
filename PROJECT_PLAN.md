@@ -34,7 +34,9 @@
 - [x] Adicionar exemplo de variáveis de ambiente e regras de Git ignore.
 - [x] Adicionar workflow inicial de CI.
 - [ ] Executar instalação de dependências e gerar `package-lock.json`.
-- [ ] Executar typecheck, lint, formatação, testes e verificação Expo.
+- [ ] Executar typecheck, lint, formatação e testes novamente após correção TypeScript.
+- [x] Corrigir TS5101 removendo a opção baseUrl obsoleta no TypeScript 6.
+- [x] Verificação Expo: dependências reconhecidas como compatíveis pelo Expo SDK 58.
 - [ ] Confirmar execução no Android e/ou dispositivo com Expo Go.
 - [ ] Ajustar divergências encontradas pela validação real.
 
