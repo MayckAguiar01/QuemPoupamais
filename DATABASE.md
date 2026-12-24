@@ -29,7 +29,7 @@ Todos os identificadores do domínio são UUID. Valores financeiros são armazen
 ```mermaid
 erDiagram
   AUTH_USERS ||--|| PROFILES : "has"
-  AUTH_USERS ||--|| USER_PRIVACY_SETTINGS : "has"
+  PROFILES ||--|| USER_PRIVACY_SETTINGS : "has"
   PROFILES ||--o{ GROUPS : creates
   GROUPS ||--o{ GROUP_MEMBERS : contains
   PROFILES ||--o{ GROUP_MEMBERS : joins
