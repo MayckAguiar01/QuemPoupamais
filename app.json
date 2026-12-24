@@ -1,0 +1,24 @@
+{
+  "expo": {
+    "name": "QuemPoupaMais",
+    "slug": "quemoupamais",
+    "version": "0.1.0",
+    "orientation": "portrait",
+    "scheme": "quemoupamais",
+    "userInterfaceStyle": "light",
+    "plugins": ["expo-router"],
+    "experiments": {
+      "typedRoutes": true
+    },
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "br.com.quemoupamais.app"
+    },
+    "android": {
+      "package": "br.com.quemoupamais.app"
+    },
+    "web": {
+      "output": "static"
+    }
+  }
+}

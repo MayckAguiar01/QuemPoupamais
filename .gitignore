@@ -1,0 +1,30 @@
+# Dependencies
+node_modules/
+
+# Expo
+.expo/
+web-build/
+dist/
+
+# Environment secrets
+.env
+.env.*
+!.env.example
+!.env.*.example
+
+# Test and build output
+coverage/
+*.log
+
+# OS and editor
+.DS_Store
+Thumbs.db
+.vscode/*
+!.vscode/extensions.json
+.idea/
+
+# Native build artifacts
+android/.gradle/
+android/app/build/
+ios/Pods/
+ios/build/
