@@ -24,3 +24,13 @@ Todas as mudanças relevantes do projeto serão registradas aqui.
 - Primeira execução local confirmou aplicação da migration e aprovação dos 13 testes RLS; corrigido o teste de existência de colunas após verificar o retorno textual do pgTAP.
 
 - Removido teto de 20 pontos para penalidades, pois a V1.2 aprova intensidade leve, mas não define fórmula nem limite numérico.
+
+
+## [Unreleased] — Fase 3: operações financeiras
+
+- Adicionadas RPCs autenticadas `record_deposit` e `record_withdrawal`.
+- Adicionada serialização por participante/desafio para impedir retiradas concorrentes acima do saldo.
+- Adicionadas validações de participação, desafio ativo, janela retroativa de 24 horas e período do desafio.
+- Adicionada idempotência com rejeição de reutilização de chave para payload diferente.
+- Adicionados testes pgTAP para os fluxos financeiros e suas condições de erro.
+- Penalidade, score, XP, estorno e projeções continuam fora do escopo desta entrega.
