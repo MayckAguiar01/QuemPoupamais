@@ -65,17 +65,36 @@
 - [ ] Gerar e revisar tipos TypeScript a partir do schema validado.
 - [ ] Revisar e aprovar decisões de produto que continuam em OPEN_QUESTIONS.md.
 
-## Fase 3 — Identidade e grupos
+## Fase 3 — Operações financeiras transacionais
 
-- Autenticação, perfil, grupos privados, convites e membros.
+**Status: primeira entrega implementada em branch; aguardando CI e revisão.**
 
-## Fase 4 — Desafios
+- [x] Criar RPC autenticada para depósitos.
+- [x] Criar RPC autenticada para retiradas.
+- [x] Manter ledger sem escrita direta pelo cliente.
+- [x] Validar participação, estado do desafio e período do lançamento.
+- [x] Aplicar limite retroativo de 24 horas no servidor.
+- [x] Garantir idempotência por chave e payload.
+- [x] Serializar operações por participante/desafio e impedir saldo negativo.
+- [x] Criar testes pgTAP para depósitos, retiradas, idempotência, autorização e datas.
+- [ ] Executar a nova migration e toda a suíte pgTAP na CI.
+- [ ] Executar teste concorrente real com duas sessões PostgreSQL.
+- [ ] Revisar a semântica de estornos/correções antes de habilitar operações administrativas.
+- [ ] Implementar projeções de saldo e integração com a interface em etapa própria.
 
-- Criação, participação, metas, datas, estados e regras configuráveis.
+**Fora desta entrega:** fórmula numérica de penalidade, arredondamento/teto, pontuação de consistência e XP permanecem bloqueados pelas decisões em aberto. Nenhum desses valores foi presumido.
 
-## Fase 5 — Registros financeiros
+## Fase 4 — Identidade, perfil e grupos no aplicativo
 
-- Depósitos e retiradas manuais, ledger imutável, validações e concorrência.
+- Fluxos de cadastro, login, recuperação de senha e sessão.
+- Edição de perfil e preferências próprias.
+- Criar/listar grupos privados e gerenciar membros.
+- Convites somente após definição de expiração, uso único, revogação e limites.
+
+## Fase 5 — Desafios
+
+- Fluxos de criação, participação, metas, datas, estados e regras configuráveis.
+- Congelamento e alteração de regras conforme decisões aprovadas.
 
 ## Fase 6 — Gamificação
 
