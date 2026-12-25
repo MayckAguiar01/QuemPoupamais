@@ -50,7 +50,7 @@ select lives_ok(
     '63000000-0000-4000-8000-000000000001',
     5000,
     '64000000-0000-4000-8000-000000000001',
-    pg_catalog.clock_timestamp() - interval '1 hour',
+    now() - interval '1 hour',
     'Depósito inicial'
   )$$,
   'authenticated participant can record a deposit'
@@ -68,7 +68,7 @@ select lives_ok(
     '63000000-0000-4000-8000-000000000001',
     5000,
     '64000000-0000-4000-8000-000000000001',
-    pg_catalog.clock_timestamp() - interval '1 hour',
+    now() - interval '1 hour',
     'Depósito inicial'
   )$$,
   'repeating the same deposit request is idempotent'
@@ -144,7 +144,7 @@ select throws_ok(
     '63000000-0000-4000-8000-000000000003',
     100,
     '64000000-0000-4000-8000-000000000006',
-    pg_catalog.clock_timestamp() - interval '1 hour'
+    now() - interval '1 hour'
   )$$,
   '22023',
   'Occurrence time is outside the challenge period',
