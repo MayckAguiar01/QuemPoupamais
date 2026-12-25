@@ -1,5 +1,5 @@
 begin;
-select plan(32);
+select plan(33);
 
 -- Three users, two unrelated private groups and one challenge per group.
 insert into auth.users (id, email) values
