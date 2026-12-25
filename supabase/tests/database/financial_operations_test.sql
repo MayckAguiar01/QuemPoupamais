@@ -85,7 +85,8 @@ select throws_ok(
   $$select public.record_withdrawal(
     '63000000-0000-4000-8000-000000000001',
     5001,
-    '64000000-0000-4000-8000-000000000002'
+    '64000000-0000-4000-8000-000000000002',
+    pg_catalog.clock_timestamp()
   )$$,
   'P0001',
   'Withdrawal exceeds available balance',
@@ -96,7 +97,8 @@ select lives_ok(
   $$select public.record_withdrawal(
     '63000000-0000-4000-8000-000000000001',
     2000,
-    '64000000-0000-4000-8000-000000000003'
+    '64000000-0000-4000-8000-000000000003',
+    pg_catalog.clock_timestamp()
   )$$,
   'withdrawal within available balance is accepted'
 );
@@ -153,7 +155,8 @@ select throws_ok(
   $$select public.record_deposit(
     '63000000-0000-4000-8000-000000000002',
     100,
-    '64000000-0000-4000-8000-000000000007'
+    '64000000-0000-4000-8000-000000000007',
+    pg_catalog.clock_timestamp()
   )$$,
   'P0001',
   'Challenge is not active or does not exist',
@@ -179,7 +182,8 @@ select throws_ok(
   $$select public.record_deposit(
     '63000000-0000-4000-8000-000000000001',
     100,
-    '64000000-0000-4000-8000-000000000009'
+    '64000000-0000-4000-8000-000000000009',
+    pg_catalog.clock_timestamp()
   )$$,
   '42501',
   'User is not a participant in this challenge',
@@ -190,7 +194,8 @@ select throws_ok(
   $$select public.record_deposit(
     '63000000-0000-4000-8000-000000000001',
     0,
-    '64000000-0000-4000-8000-000000000010'
+    '64000000-0000-4000-8000-000000000010',
+    pg_catalog.clock_timestamp()
   )$$,
   '22023',
   'Invalid financial transaction arguments',
