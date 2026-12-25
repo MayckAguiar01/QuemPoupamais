@@ -207,7 +207,7 @@ create or replace function public.record_withdrawal(
   p_challenge_id uuid,
   p_amount_cents bigint,
   p_idempotency_key uuid,
-  p_occurred_at timestamptz default pg_catalog.clock_timestamp(),
+  p_occurred_at timestamptz,
   p_description text default null
 )
 returns uuid
