@@ -38,7 +38,7 @@ const { data: transactionId, error } = await supabase.rpc('record_withdrawal', {
 - A identidade é obtida do JWT por `auth.uid()`; não existe parâmetro de usuário.
 - O participante deve estar inscrito no desafio, que precisa estar no estado `active`.
 - `p_occurred_at` deve estar no intervalo do desafio e entre agora e 24 horas atrás.
-- A chave de idempotência é UUID. Repetir uma solicitação exige repetir a mesma chave e o mesmo payload completo.
+- `p_occurred_at` é obrigatório. O cliente deve gerar e persistir o instante ISO junto com a chave antes do primeiro envio. A chave de idempotência é UUID; repetir uma solicitação exige repetir a mesma chave e o payload completo.
 - A resposta de sucesso é o UUID da transação. Erros SQL devem ser tratados sem assumir que a operação foi confirmada.
 - Retiradas são serializadas por participante/desafio e não podem consumir saldo já gasto por outra retirada concorrente.
 
