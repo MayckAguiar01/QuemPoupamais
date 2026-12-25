@@ -167,7 +167,8 @@ select throws_ok(
   $$select public.record_deposit(
     '63000000-0000-4000-8000-000000000001',
     100,
-    '64000000-0000-4000-8000-000000000008'
+    '64000000-0000-4000-8000-000000000008',
+    pg_catalog.clock_timestamp()
   )$$,
   '22023',
   'Idempotency key already used with a different request',
