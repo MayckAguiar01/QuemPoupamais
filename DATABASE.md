@@ -141,3 +141,31 @@ O comando `db reset` recria o banco local e aplica todas as migrations. Não use
 ## 8. Deploy
 
 Quando um projeto Supabase de desenvolvimento for criado e revisado, vincule o projeto explicitamente pelo seu project ref. Não há project ref nem senha configurados nesta fase. Nunca executar `supabase db push` remoto sem revisão da migration, backup e aprovação expressa.
+
+
+## 9. Operações financeiras transacionais (Fase 3)
+
+A migration `20261225120000_financial_operations.sql` expõe duas RPCs autenticadas:
+
+- `record_deposit`: registra depósito em centavos inteiros.
+- `record_withdrawal`: registra retirada em centavos inteiros somente quando o saldo do ledger permite.
+
+Ambas delegam à função privada `private.record_financial_transaction`, que:
+
+1. Obtém a identidade exclusivamente por `auth.uid()`.
+2. Exige participação explícita no desafio e estado `active`.
+3. Aceita `occurred_at` somente entre o instante atual e as 24 horas anteriores, e dentro do intervalo do desafio.
+4. Usa uma chave de idempotência UUID e rejeita a reutilização da chave com payload diferente.
+5. Serializa operações do mesmo participante/desafio bloqueando a linha correspondente em `challenge_members`.
+6. Calcula o saldo a partir das transações `posted` e valida a retirada antes do INSERT.
+7. Insere no ledger dentro da mesma transação PostgreSQL.
+
+O cliente autenticado recebe EXECUTE apenas nas duas RPCs públicas; a função privada não é executável pelo cliente. INSERT/UPDATE/DELETE direto no ledger continuam bloqueados.
+
+**Contrato de idempotência:** o cliente deve persistir a chave e repetir exatamente o mesmo payload (desafio, tipo, valor, instante e descrição) ao tentar novamente uma solicitação cujo resultado ficou incerto.
+
+**Limites desta entrega:** não calcula penalidade, pontuação, consistência, XP ou projeções de ranking. A fórmula da penalidade e a divisão das etapas continuam pendentes de decisão de produto. Operações de correção/estorno e política para desafios encerrados também não são introduzidas nesta migration.
+
+### Verificação de concorrência
+
+O teste pgTAP cobre limites e regras determinísticas. A validação concorrente deve ser executada em duas sessões PostgreSQL simultâneas: preparar um saldo de 10.000 centavos e disparar duas retiradas distintas de 7.000 centavos para o mesmo participante/desafio; exatamente uma deve confirmar e a outra deve falhar por saldo insuficiente. O saldo final precisa permanecer não negativo.
