@@ -169,7 +169,7 @@ select throws_ok(
     100,
     '64000000-0000-4000-8000-000000000001',
     pg_catalog.clock_timestamp()
-  )$,
+  )$$,
   '22023',
   'Idempotency key already used with a different request',
   'reusing an idempotency key with a different payload is rejected'
