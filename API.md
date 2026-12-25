@@ -13,7 +13,7 @@ const { data: transactionId, error } = await supabase.rpc('record_deposit', {
   p_challenge_id: challengeId,
   p_amount_cents: amountInCents,
   p_idempotency_key: requestId,
-  p_occurred_at: occurredAtIso, // opcional; padrão: instante atual no servidor
+  p_occurred_at: occurredAtIso, // instante ISO persistido junto à chave de idempotência
   p_description: description, // opcional
 });
 ```
@@ -27,7 +27,7 @@ const { data: transactionId, error } = await supabase.rpc('record_withdrawal', {
   p_challenge_id: challengeId,
   p_amount_cents: amountInCents,
   p_idempotency_key: requestId,
-  p_occurred_at: occurredAtIso, // opcional; padrão: instante atual no servidor
+  p_occurred_at: occurredAtIso, // instante ISO persistido junto à chave de idempotência
   p_description: description, // opcional
 });
 ```
