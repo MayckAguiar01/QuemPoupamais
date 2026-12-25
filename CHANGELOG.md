@@ -32,5 +32,7 @@ Todas as mudanças relevantes do projeto serão registradas aqui.
 - Adicionada serialização por participante/desafio para impedir retiradas concorrentes acima do saldo.
 - Adicionadas validações de participação, desafio ativo, janela retroativa de 24 horas e período do desafio.
 - Adicionada idempotência com rejeição de reutilização de chave para payload diferente.
-- Adicionados testes pgTAP para os fluxos financeiros e suas condições de erro.
+- Adicionados testes pgTAP para os fluxos financeiros e suas condições de erro (79 verificações da suíte de banco aprovadas na CI).
+- Adicionado teste de integração com duas sessões PostgreSQL para validar retiradas concorrentes; uma operação foi confirmada, a outra rejeitada e o saldo final permaneceu não negativo.
+- CI e Database Tests aprovados para a entrega.
 - Penalidade, score, XP, estorno e projeções continuam fora do escopo desta entrega.
