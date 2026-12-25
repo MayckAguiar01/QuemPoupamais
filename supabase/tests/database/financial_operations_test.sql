@@ -33,7 +33,7 @@ values
     '63000000-0000-4000-8000-000000000003',
     '62000000-0000-4000-8000-000000000001',
     '61000000-0000-4000-8000-000000000001',
-    'Desafio fora do período', 100000, now() - interval '3 days', now() - interval '2 days', 'active'
+    'Desafio fora do período', 100000, now() - interval '30 minutes', now() + interval '10 days', 'active'
   );
 
 insert into public.challenge_members (challenge_id, user_id)
@@ -142,7 +142,7 @@ select throws_ok(
     '63000000-0000-4000-8000-000000000003',
     100,
     '64000000-0000-4000-8000-000000000006',
-    pg_catalog.clock_timestamp() - interval '50 hours'
+    pg_catalog.clock_timestamp() - interval '1 hour'
   )$$,
   '22023',
   'Occurrence time is outside the challenge period',
