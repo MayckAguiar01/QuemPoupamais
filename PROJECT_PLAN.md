@@ -44,7 +44,7 @@
 
 ## Fase 2 — Banco e autorização
 
-**Status: schema e migration aplicados no PostgreSQL local da CI; testes RLS passaram; ajuste e nova execução do teste de integridade em andamento.**
+**Status: concluída; migration aplicada e suíte pgTAP aprovada na CI.**
 
 - A aplicação da migration `20261224220000_initial_schema.sql` foi concluída no stack Supabase local da CI.
 - Os 13 testes de autorização/isolamento passaram na primeira execução.
@@ -60,14 +60,14 @@
 - [x] Documentar matriz de acesso e limites em DATABASE.md.
 - [x] Executar `supabase db reset`: migration aplicada com sucesso na CI.
 - [x] Executar os testes RLS: 13 verificações passaram na primeira execução.
-- [ ] Confirmar a nova execução completa do teste de integridade e da suíte pgTAP.
-- [ ] Corrigir eventuais erros de SQL/política identificados na execução.
+- [x] Confirmar a execução completa do teste de integridade e da suíte pgTAP na CI.
+- [x] Corrigir os erros de SQL/política identificados nas execuções anteriores.
 - [ ] Gerar e revisar tipos TypeScript a partir do schema validado.
 - [ ] Revisar e aprovar decisões de produto que continuam em OPEN_QUESTIONS.md.
 
 ## Fase 3 — Operações financeiras transacionais
 
-**Status: primeira entrega implementada em branch; aguardando CI e revisão.**
+**Status: concluída para o escopo transacional de depósitos e retiradas; migration, pgTAP, teste concorrente e CI aprovados.**
 
 - [x] Criar RPC autenticada para depósitos.
 - [x] Criar RPC autenticada para retiradas.
@@ -77,8 +77,8 @@
 - [x] Garantir idempotência por chave e payload.
 - [x] Serializar operações por participante/desafio e impedir saldo negativo.
 - [x] Criar testes pgTAP para depósitos, retiradas, idempotência, autorização e datas.
-- [ ] Executar a nova migration e toda a suíte pgTAP na CI.
-- [ ] Executar teste concorrente real com duas sessões PostgreSQL.
+- [x] Executar a nova migration e toda a suíte pgTAP na CI (79 verificações aprovadas).
+- [x] Executar teste concorrente real com duas sessões PostgreSQL: uma retirada de 7.000 centavos aprovada, a segunda rejeitada e saldo final de 3.000 centavos.
 - [ ] Revisar a semântica de estornos/correções antes de habilitar operações administrativas.
 - [ ] Implementar projeções de saldo e integração com a interface em etapa própria.
 

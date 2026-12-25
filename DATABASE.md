@@ -2,7 +2,7 @@
 
 ## 1. Escopo
 
-Esta é a primeira versão do schema relacional da V1. O objetivo é preparar entidades, integridade referencial, índices e isolamento de dados. A migration inicial não implementa ainda fluxos financeiros de escrita nem algoritmos de pontuação: esses fluxos serão expostos por operações transacionais do servidor em fases posteriores.
+Esta é a versão inicial do schema relacional da V1, com entidades, integridade referencial, índices e isolamento de dados. A migration financeira posterior adiciona RPCs transacionais autenticadas para depósitos e retiradas. Algoritmos de pontuação, consistência, penalidade e XP continuam em fases posteriores.
 
 **Fonte da regra de negócio:** MASTER DEVELOPMENT PROMPT v1.0 recebido. A especificação funcional V1.2 integral e independente ainda precisa ser conferida antes de codificar regras de pontuação e consistência.
 
@@ -96,7 +96,7 @@ RLS fica habilitado em todas as tabelas públicas. Além de políticas por opera
 | challenges | Membros do grupo | Gerentes criam; podem editar nome/descrição |
 | challenge_rules | Membros do grupo do desafio | Sem DML direto; backend |
 | challenge_members | Membros do grupo | Usuário pode aderir a si mesmo enquanto desafio não foi concluído |
-| transactions | Apenas o próprio usuário | Sem DML direto; função transacional futura |
+| transactions | Apenas o próprio usuário | Sem DML direto; depósitos e retiradas somente pelas RPCs autenticadas da Fase 3 |
 | challenge_scores | Apenas o próprio usuário | Sem DML direto; projeção do backend |
 | score_events | Apenas o próprio usuário | Sem DML direto; backend |
 | achievements | Todos os autenticados | Sem DML de cliente |
@@ -122,7 +122,7 @@ As funções auxiliares em schema `private` usam `SECURITY DEFINER`, `search_pat
 - Não há tabela de convites: expiração, uso único e revogação ainda aguardam decisão.
 - Não há regras para desistência/remoção de membros no desafio.
 - `challenges.timezone_name` é nullable; a regra que escolhe o fuso civil do desafio está pendente.
-- Não há RPC para depósito/retirada, cálculo de pontuação, XP ou ranking.
+- As RPCs `record_deposit` e `record_withdrawal` existem; ainda não há RPC para cálculo de pontuação, XP ou ranking.
 - Não há view pública de ranking; valores de score e transações continuam privados por padrão.
 - Catálogo de conquistas existe, mas critérios e atribuição automática serão definidos na feature de gamificação.
 
@@ -136,7 +136,7 @@ npm run db:reset
 npm run db:test
 ```
 
-O comando `db reset` recria o banco local e aplica todas as migrations. Não use `db reset --linked` em produção. O workflow GitHub de testes de banco inicia o stack local e executa pgTAP sem usar credenciais remotas.
+O comando `db reset` recria o banco local e aplica todas as migrations. Não use `db reset --linked` em produção. O workflow GitHub de testes de banco inicia o stack local, executa pgTAP e o teste de concorrência sem usar credenciais remotas.
 
 ## 8. Deploy
 
@@ -168,4 +168,4 @@ O cliente autenticado recebe EXECUTE apenas nas duas RPCs públicas; a função 
 
 ### Verificação de concorrência
 
-O teste pgTAP cobre limites e regras determinísticas. A validação concorrente deve ser executada em duas sessões PostgreSQL simultâneas: preparar um saldo de 10.000 centavos e disparar duas retiradas distintas de 7.000 centavos para o mesmo participante/desafio; exatamente uma deve confirmar e a outra deve falhar por saldo insuficiente. O saldo final precisa permanecer não negativo.
+A validação concorrente é automatizada por `supabase/tests/database/financial_operations_concurrency.sh` e executada no workflow de banco após pgTAP. Em duas sessões PostgreSQL independentes, o teste prepara saldo de 10.000 centavos e dispara duas retiradas de 7.000 centavos para o mesmo participante/desafio. Resultado validado na CI: exatamente uma retirada foi confirmada, a outra falhou por saldo insuficiente e o saldo final permaneceu em 3.000 centavos.
