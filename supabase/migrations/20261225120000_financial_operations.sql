@@ -41,7 +41,7 @@ begin
     raise exception 'Description must contain at most 500 characters' using errcode = '22023';
   end if;
 
-  v_description := pg_catalog.nullif(pg_catalog.btrim(p_description), '');
+  v_description := nullif(pg_catalog.btrim(p_description), '');
 
   -- Fast path: a retry must remain idempotent even if the challenge has since ended.
   select t.* into v_existing
@@ -115,7 +115,7 @@ begin
   end if;
 
   if p_type = 'withdrawal'::public.transaction_type then
-    select pg_catalog.coalesce(
+    select coalesce(
       pg_catalog.sum(
         case
           when t.type = 'deposit'::public.transaction_type then t.amount_cents
